@@ -15,8 +15,6 @@ import("//build/lite/config/component/lite_component.gni")
 
 lite_component("app") {
     features = [
-        "histreaming_demo:histreaming_control",
-        "startup",
+        "oc_demo:OCDemo",
     ]
 }
-

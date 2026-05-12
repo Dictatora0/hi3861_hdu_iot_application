@@ -26,9 +26,9 @@ typedef enum {
 } hi_car_status;
 
 typedef enum {
-    CAR_DIRECTION_CONTROL_MODE = 1, // 控制小车方向
-    CAR_MODULE_CONTROL_MODE, // 控制小车的扩展模块
-    CAR_SPEED_CONTROL_MODE // 速度控制
+    CAR_DIRECTION_CONTROL_MODE = 1,
+    CAR_MODULE_CONTROL_MODE,
+    CAR_SPEED_CONTROL_MODE
 } hi_car_control_mode;
 
 typedef enum {
@@ -48,7 +48,6 @@ typedef enum {
     CAT_TURN_BACK_TYPE,
 } hi_car_direction_control_type;
 
-/* 小车扩展模块的几种类型 */
 typedef enum {
     CAR_CONTROL_ENGINE_LEFT_TYPE = 1,
     CAR_CONTROL_ENGINE_RIGHT_TYPE,
@@ -56,6 +55,10 @@ typedef enum {
     CAR_CONTROL_TRACE_TYPE,
     CAR_CONTROL_ULTRASONIC_TYPE,
     CAR_CONTROL_STEER_ENGINE_TYPE,
+    CAR_CONTROL_SHOW_BATTERY_TYPE,
+    CAR_CONTROL_SHOW_IMU_TYPE,
+    CAR_CONTROL_SHOW_RTC_TYPE,
+    CAR_CONTROL_SHOW_STOP_TYPE,
 } hi_car_module_control_type;
 
 void histreaming_open(void);

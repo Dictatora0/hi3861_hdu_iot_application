@@ -33,6 +33,7 @@
 #include "sg92r_control.h"
 #include "motor_control.h"
 #include "iot_gpio_ex.h"
+#include "display_control.h"
 #include "histreaming.h"
 
 unsigned char g_car_control_mode = 0;
@@ -44,20 +45,21 @@ unsigned short g_car_direction_control_module = 0;
 static void car_direction_control_func(void)
 {
     switch (g_car_direction_control_module) {
-        case CAR_KEEP_GOING_TYPE: // 一直往前
+        case CAR_KEEP_GOING_TYPE:
             car_forward();
             break;
-        case CAR_KEEP_GOING_BACK_TYPE: // 一直往后
+        case CAR_KEEP_GOING_BACK_TYPE:
             car_backward();
             break;
-        case CAR_KEEP_TURN_LEFT_TYPE:  // 一直往左
+        case CAR_KEEP_TURN_LEFT_TYPE:
             car_left();
             break;
-        case CAR_KEEP_TURN_RIGHT_TYPE: // 一直往右
+        case CAR_KEEP_TURN_RIGHT_TYPE:
             car_right();
             break;
-        case CAR_STOP_TYPE:            // 车子停止
+        case CAR_STOP_TYPE:
             car_stop();
+            break;
         default:
             break;
     }
@@ -71,7 +73,7 @@ void car_mode_control_func(void)
     unsigned short current_car_control_mode = g_car_control_mode;
     RegressMiddle();
     switch (g_car_modular_control_module) {
-        case CAR_CONTROL_STEER_ENGINE_TYPE: // 有舵机
+        case CAR_CONTROL_STEER_ENGINE_TYPE:
             while (1) {
                 if ((current_car_modular_control_module != g_car_modular_control_module) ||
                     (current_car_control_mode != g_car_control_mode)) {
@@ -79,8 +81,8 @@ void car_mode_control_func(void)
                     RegressMiddle();
                     break;
                 }
-                /* 获取前方物体的距离 */
                 ultrasonic_demo();
+                DisplayControlProcess();
             }
             break;
         default:
@@ -103,6 +105,18 @@ void car_module_control_func(void)
         case CAR_CONTROL_STEER_ENGINE_TYPE:
             car_mode_control_func();
             break;
+        case CAR_CONTROL_SHOW_BATTERY_TYPE:
+            DisplayControlSetMode(DISPLAY_MODE_BATTERY);
+            break;
+        case CAR_CONTROL_SHOW_IMU_TYPE:
+            DisplayControlSetMode(DISPLAY_MODE_IMU);
+            break;
+        case CAR_CONTROL_SHOW_RTC_TYPE:
+            DisplayControlSetMode(DISPLAY_MODE_RTC);
+            break;
+        case CAR_CONTROL_SHOW_STOP_TYPE:
+            DisplayControlSetMode(DISPLAY_MODE_STOP);
+            break;
         default:
             break;
     }
@@ -113,14 +127,22 @@ void car_module_control_func(void)
 static void car_modular_control(char* value)
 {
     printf("car_modular_control\n");
-    if (strcmp(value, "engine_left") == 0) { // 舵机向左
+    if (strcmp(value, "engine_left") == 0) {
         g_car_modular_control_module = CAR_CONTROL_ENGINE_LEFT_TYPE;
-    } else if (strcmp(value, "engine_right") == 0) { // 舵机向右
+    } else if (strcmp(value, "engine_right") == 0) {
         g_car_modular_control_module = CAR_CONTROL_ENGINE_RIGHT_TYPE;
-    } else if (strcmp(value, "engine_middle") == 0) { // 舵机居中
+    } else if (strcmp(value, "engine_middle") == 0) {
         g_car_modular_control_module = CAR_CONTROL_ENGINE_MIDDLE_TYPE;
-    } else if (strcmp(value, "steer_engine") == 0) { // 启动舵机超声波避障模块
+    } else if (strcmp(value, "steer_engine") == 0) {
         g_car_modular_control_module = CAR_CONTROL_STEER_ENGINE_TYPE;
+    } else if (strcmp(value, "show_battery") == 0) {
+        g_car_modular_control_module = CAR_CONTROL_SHOW_BATTERY_TYPE;
+    } else if (strcmp(value, "show_imu") == 0) {
+        g_car_modular_control_module = CAR_CONTROL_SHOW_IMU_TYPE;
+    } else if (strcmp(value, "show_rtc") == 0) {
+        g_car_modular_control_module = CAR_CONTROL_SHOW_RTC_TYPE;
+    } else if (strcmp(value, "show_stop") == 0) {
+        g_car_modular_control_module = CAR_CONTROL_SHOW_STOP_TYPE;
     }
 }
 
@@ -149,12 +171,9 @@ static int GetStatusValue(struct LinkService* ar, const char* property, char* va
     if (strcmp(property, "Status") == 0) {
     }
 
-    /*
-     * if Ok return 0,
-     * Otherwise, any error, return StatusFailure
-     */
     return 0;
 }
+
 /* recv from app cmd */
 static int ModifyStatus(struct LinkService* ar, const char* property, char* value, int len)
 {
@@ -172,10 +191,6 @@ static int ModifyStatus(struct LinkService* ar, const char* property, char* valu
         g_car_control_mode = CAR_MODULE_CONTROL_MODE;
         car_modular_control(value);
     }
-    /*
-     * if Ok return 0,
-     * Otherwise, any error, return StatusFailure
-     */
     return 0;
 }
 
@@ -205,7 +220,7 @@ void histreaming_open(void)
     wifiIot -> get    = GetStatusValue;
     wifiIot -> modify = ModifyStatus;
     wifiIot -> type = GetDeviceType;
-    
+
     link = LinkPlatformGet();
     if (!link) {
         printf("get link failure\n");
@@ -244,6 +259,8 @@ void WifiRobotTask(void)
     Hcsr04Init();
     StartHotspot();
     histreaming_open();
+    DisplayControlInit();
+
     while (1) {
         switch (g_car_control_mode) {
             case CAR_DIRECTION_CONTROL_MODE:
@@ -255,7 +272,8 @@ void WifiRobotTask(void)
             default:
                 break;
         }
-        TaskMsleep(200); // 200ms
+        DisplayControlProcess();
+        TaskMsleep(200);
     }
 }
 
@@ -268,7 +286,7 @@ static void StartWifiRobotSampleEntry(void)
     attr.cb_mem = NULL;
     attr.cb_size = 0U;
     attr.stack_mem = NULL;
-    attr.stack_size = 1024 * 5; /* 堆栈大小为1024*5 */
+    attr.stack_size = 1024 * 5;
     attr.priority = osPriorityNormal;
 
     if (osThreadNew((osThreadFunc_t)WifiRobotTask, NULL, &attr) == NULL) {

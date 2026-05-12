@@ -33,6 +33,9 @@ static_library("histreaming_control") {
         "sg92r_control.c",
         "motor_control.c",
         "hcsr04.c",
+        "display_control.c",
+        "../cw2015_demo/oled_ssd1306.c",
+        "//third_party/ssd1306/ssd1306_fonts.c",
     ]
 
     include_dirs = [
@@ -42,6 +45,10 @@ static_library("histreaming_control") {
         "//base/iot_hardware/peripheral/interfaces/kits",
         "//foundation/communication/wifi_lite/interfaces/wifiservice",
         "//vendor/hisi/hi3861/hi3861/third_party/lwip_sack/include",
-        "//device/hisilicon/hispark_pegasus/sdk_liteos/components/histreaming/src"
+        "//device/hisilicon/hispark_pegasus/sdk_liteos/components/histreaming/src",
+        "../cw2015_demo",
+        "../rtc_demo",
+        "//vendor/hisilicon/hispark_pegasus/demo/imu_square_demo",
+        "//third_party/ssd1306"
     ]
 }

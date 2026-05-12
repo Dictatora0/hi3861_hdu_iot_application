@@ -15,11 +15,11 @@ libhal_update_static.a
 libhal_wifiaware.a
 libhichainsdk.a
 libhilog_lite.a
-libhistreaming_control.a
 libhiview_lite.a
 libhota.a
 libhuks_3.0_sdk.a
 libnative_file.a
+libOCDemo.a
 libposix.a
 libsamgr.a
 libsamgr_adapter.a

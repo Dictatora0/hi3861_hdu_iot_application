@@ -11,6 +11,6 @@ huks_mbedtls_path =
     "//device/hisilicon/hispark_pegasus/sdk_liteos/third_party/mbedtls/include/"
 enable_ohos_startup_syspara_lite_use_thirdparty_mbedtls = false
 ohos_build_type = "debug"
-ohos_build_time = "1778280515989"
-ohos_build_datetime = "2026-05-09 14:48:35"
+ohos_build_time = "1778547183720"
+ohos_build_datetime = "2026-05-12 16:53:03"
 ohos_full_compile = true

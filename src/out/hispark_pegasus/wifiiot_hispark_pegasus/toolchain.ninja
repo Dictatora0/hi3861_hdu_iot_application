@@ -33,9 +33,8 @@ rule solink
   rspfile = ${output_dir}/${target_output_name}${output_extension}.rsp
   rspfile_content = ${in}
 
-build obj/applications/sample/wifi-iot/app/app.stamp: stamp ./libs/libhistreaming_control.a obj/applications/sample/wifi-iot/app/startup/startup.stamp
-subninja obj/applications/sample/wifi-iot/app/histreaming_demo/histreaming_control.ninja
-subninja obj/applications/sample/wifi-iot/app/startup/startup.ninja
+build obj/applications/sample/wifi-iot/app/app.stamp: stamp ./libs/libOCDemo.a
+subninja obj/applications/sample/wifi-iot/app/oc_demo/OCDemo.ninja
 subninja obj/base/hiviewdfx/hilog_lite/frameworks/mini/hilog_lite.ninja
 build obj/base/hiviewdfx/hilog_lite/frameworks/mini/hilog_lite_ndk.stamp: stamp ./libs/libhilog_lite.a
 subninja obj/base/hiviewdfx/hiview_lite/hiview_lite.ninja

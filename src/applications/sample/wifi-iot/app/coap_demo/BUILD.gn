@@ -1,0 +1,23 @@
+static_library("coap_control") {
+    defines = [
+        "WITH_LWIP",
+    ]
+    sources = [
+        "coap_demo.c",
+        "iot_sta.c",
+        "coap_service.c",
+        "coap_client.c",
+    ]
+
+    include_dirs = [
+        "./",
+        "//utils/native/lite/include",
+        "//kernel/liteos_m/kal/cmsis",
+        "//base/iot_hardware/peripheral/interfaces/kits",
+        "//foundation/communication/wifi_lite/interfaces/wifiservice",
+        "//vendor/hisi/hi3861/hi3861/third_party/lwip_sack/include",
+        "//device/hisilicon/hispark_pegasus/sdk_liteos/include",
+        "//device/hisilicon/hispark_pegasus/sdk_liteos/third_party/libcoap/include",
+    ]
+}
+
