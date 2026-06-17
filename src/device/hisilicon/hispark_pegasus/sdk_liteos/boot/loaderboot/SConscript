@@ -56,11 +56,12 @@ env['LIBPATH'] = env_cfg.get_bootlib_path()
 env.Append(LIBPATH=os.path.join('-Lbuild', 'libs', 'boot_libs'))
 env = env.Clone()
 ld_flags = ["-nostdlib", "-nostartfiles", "-static", "--gc-sections"]
-boot_cflags = ["-mabi=ilp32", "-march=rv32imc", "-freorder-blocks-algorithm=simple", "-fno-schedule-insns",
-    "-nostdinc", "-fno-aggressive-loop-optimizations", "-fno-builtin", "-fstack-protector-strong",
-    "-fno-exceptions", "-fno-short-enums", "-mtune=size", "-msmall-data-limit=0", "-Wall", "-Werror", "-Os",
+boot_cflags = ["-mabi=ilp32", "-march=rv32imc", #"-fldm-stm-optimize",
+ "-freorder-blocks-algorithm=simple", "-fno-schedule-insns",
+    "-nostdinc", "-fno-aggressive-loop-optimizations", "-fno-builtin", "-Wpointer-arith", "-Wstrict-prototypes", "-Wno-write-strings",
+    "-fno-exceptions", "-fno-short-enums", "-Wundef", "-Wa,-enable-c-lbu-sb", "-mtune=size", "-msmall-data-limit=0", "-Wall", "-O2",
     "-std=c99", "-falign-functions=2", "-fdata-sections", "-ffunction-sections", "-fno-common"]
-boot_asflags = ["-mabi=ilp32", "-march=rv32imc", "-x", "assembler-with-cpp", "-Os", "-Wall", "-Werror",
+boot_asflags = ["-mabi=ilp32", "-march=rv32imc", "-x", "assembler-with-cpp", "-Wa,-enable-c-lbu-sb", "-O2", "-W", "-Wall", "-Werror",
     "-nostdinc", "-fno-common"]
 defines = ["-DARCH_RISCV", "-DLOS_COMPILE_LDM", "-DHI_BOARD_ASIC"]
 incs = [os.path.join('#', 'boot', 'loaderboot', 'include'), os.path.join('#', 'boot', 'loaderboot', 'fixed', 'include'), os.path.join('#', 'boot', 'loaderboot', 'secure'), os.path.join('#', 'boot', 'commonboot')]
@@ -88,7 +89,9 @@ env.Replace(CCFLAGS=boot_cflags)
 env.Replace(ASFLAGS=boot_asflags)
 env.Replace(CPPPATH=incs)
 env.Replace(LINKFLAGS=ld_flags)
-
+# 
+env['ASCOM'] = '$CC $ASPPFLAGS $CPPFLAGS $_CPPDEFFLAGS $_CPPINCFLAGS -c -o $TARGET $SOURCES' 
+env['CCCOM'] = '$CC -o $TARGET -c $CFLAGS $CCFLAGS $_CCCOMCOM $SOURCES'
 src_path = module_libs['loaderboot']
 
 objs = []

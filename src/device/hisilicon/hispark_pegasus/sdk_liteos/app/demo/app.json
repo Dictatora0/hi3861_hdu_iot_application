@@ -17,6 +17,7 @@
         "third_party/mbedtls/include/mbedtls/"
     ],
     "CC_FLAGS": [
+        "-g"
     ],
     "DEFINES": [
         "_PRE_WLAN_FEATURE_CSI",

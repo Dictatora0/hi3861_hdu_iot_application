@@ -19,6 +19,7 @@ set -e
 CROOT=$(pwd)
 
 build_uboot_patch() {
+	set +e
 	if [ ! -d $CROOT/third_party/u-boot-v2019.07/u-boot-v2019.07/ ]; then
 		tar -zxf u-boot-v2019.07.tar.gz
 		cd u-boot-v2019.07
@@ -33,4 +34,5 @@ build_uboot_patch() {
 		patch -p1 < ./../patch/CVE-2019-14197-14200-14201-14202-14203-14204.patch
 		patch -p1 < ./../hisilicon_patch/hisilicon-u-boot-v2019.07.patch
 	fi
+	set -e
 }

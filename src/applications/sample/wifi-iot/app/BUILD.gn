@@ -15,6 +15,7 @@ import("//build/lite/config/component/lite_component.gni")
 
 lite_component("app") {
     features = [
+        "auto_car_demo:auto_car_demo",
         "startup",
     ]
 }

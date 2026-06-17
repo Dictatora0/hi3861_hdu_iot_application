@@ -26,7 +26,7 @@ import sys
 import datetime
 import atexit
 from distutils import dir_util
-sys.path.insert(0,os.path.join(os.getcwd(), 'build'))
+sys.path.append(os.path.join(os.getcwd(), 'build'))
 from scripts import common_env
 from scripts import scons_utils
 from scripts import scons_app
@@ -58,7 +58,7 @@ if common_env.log_output_flag == False:
 
 #Init environment
 env = Environment(ENV={'PATH':os.environ['PATH']},
-                  TARGET_PREFIX=env_cfg.target_name,)
+                  TARGET_PREFIX = env_cfg.target_name, tools=['mingw'])
 
 env_cfg.set_tools(env)
 env_cfg.set_environs(env)
@@ -111,6 +111,7 @@ else:
 
 env.Append(LIBPATH=app_builder.get_app_lib_path())
 ## wifiiot_app is the only one app for ohos
+
 env['LIBS'] = list(map(lambda x:'-l%s'%x, env_cfg.get_libs()))
 env.Append(LIBS = app_builder.get_app_libs())
 env.Append(LIBS = '-lwifi_flash')

@@ -96,7 +96,7 @@ $(COMMON_ASM_OBJS): $(OBJDIR)/%.o : ../%.S
 	fi;
 	$(Q)if [ -f $< ]; \
 	then \
-	$(CC) $(ASFLAGS)  -c $< -o $@ ; \
+	#$(CC) $(ASFLAGS)  -c $< -o $@ ; \
 	if [ "$$?" != "0" ]; then \
 	exit 1;\
 	fi;\

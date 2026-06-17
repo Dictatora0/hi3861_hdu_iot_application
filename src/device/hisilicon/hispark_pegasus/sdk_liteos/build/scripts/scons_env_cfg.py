@@ -95,7 +95,7 @@ class SconsEnvCfg:
         if self.tools_prefix:
             env['CC'] = '%sgcc'%self.tools_prefix
             env['AR'] = '%sar'%self.tools_prefix
-            env['AS'] = '%sas'%self.tools_prefix
+            env['AS'] = '%sgcc'%self.tools_prefix
             env['CXX'] = '%scpp'%self.tools_prefix
             env['LINK'] = '%sld'%self.tools_prefix
             env['RANLIB'] = '%sranlib'%self.tools_prefix
@@ -208,9 +208,9 @@ class SconsEnvCfg:
         gcc = '%sgcc'%self.tools_prefix
         gcc_lib_path = ''
         # found and include libgcc.a
-        env_path_param = os.environ['PATH'].split(':')
+        env_path_param = os.environ['PATH'].split(';')
         for param in env_path_param:
-            compiler = os.path.join(param, 'riscv32-unknown-elf-gcc')
+            compiler = os.path.join(param, 'riscv32-unknown-elf-gcc.exe')
             if os.path.isfile(compiler): # make sure the dir is accessable
                 gcc_lib_path = param
                 break

@@ -74,9 +74,9 @@ def traverse_subdir(search_dir = '.', full_path = False):
 
 #compiler check
 def scons_env_param_check():
-    env_path_param = os.environ['PATH'].split(':')
+    env_path_param = os.environ['PATH'].split(';')
     for param in env_path_param:
-        compiler = os.path.join(param, 'riscv32-unknown-elf-gcc')
+        compiler = os.path.join(param, 'riscv32-unknown-elf-gcc.exe')
         if os.path.isfile(compiler):
             return True
     return False
